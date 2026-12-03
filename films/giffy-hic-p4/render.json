@@ -1,0 +1,2 @@
+{"parts": 10, "args": "--fps 30 --res 1080 --spp 16 --span 2430:3240",
+ "test": {"parts": 2, "args": "--fps 30 --res 270 --spp 8 --span 2430:2438"}}
