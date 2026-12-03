@@ -1,0 +1,5 @@
+film=giffy-hic
+part=3
+parts=3
+run=47075071089
+sha=b2109f1861d3580a0ac7ef72a60afcf5c004ac86
