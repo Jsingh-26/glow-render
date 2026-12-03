@@ -1,0 +1,5 @@
+film=giffy-hic-p4
+part=5
+parts=10
+run=47114298652
+sha=783518c0c8787880ee279338cc1199b92f9609b5
