@@ -1,0 +1,57 @@
+name: Render the maps (free public runners)
+# Starts when films/aegean-maps/run.json changes on the work branch. Map sheets are made from code once and kept in the
+# private build cache; every rendered part is encrypted on the runner before it is handed over, and is kept for 3 days.
+on:
+  push:
+    branches: [claude/project-thread-idrha7]
+    paths: [films/aegean-maps/run.json]
+permissions:
+  contents: read
+concurrency:
+  group: maps
+  cancel-in-progress: false
+defaults:
+  run:
+    working-directory: films/aegean-maps
+jobs:
+  bake:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    outputs:
+      parts: ${{ steps.p.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: python3 plan.py >> "$GITHUB_OUTPUT"
+      - id: c
+        uses: actions/cache@v4
+        with:
+          path: films/aegean-maps/assets
+          key: maps-${{ hashFiles('films/aegean-maps/bake/**', 'films/aegean-maps/bake.sh', 'films/aegean-maps/package.json') }}
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: npm i --no-audit --no-fund && python3 -m pip -q install --break-system-packages numpy pillow && bash bake.sh
+  part:
+    needs: bake
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        p: ${{ fromJSON(needs.bake.outputs.parts) }}
+    name: ${{ matrix.p.id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: films/aegean-maps/assets
+          key: maps-${{ hashFiles('films/aegean-maps/bake/**', 'films/aegean-maps/bake.sh', 'films/aegean-maps/package.json') }}
+          fail-on-cache-miss: true
+      - run: npm i --no-audit --no-fund && (command -v age && command -v ffmpeg || (sudo apt-get -qq update && sudo apt-get -qq install -y age ffmpeg >/dev/null))
+      - run: bash part.sh "${{ matrix.p.id }}" "${{ matrix.p.g }}" "${{ matrix.p.s }}" "${{ matrix.p.mp4 }}" ${{ matrix.p.args }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.p.id }}
+          path: films/aegean-maps/out/*.age
+          retention-days: 3
+          compression-level: 0
