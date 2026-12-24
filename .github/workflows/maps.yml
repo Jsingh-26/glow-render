@@ -9,7 +9,7 @@ permissions:
   contents: read
 concurrency:
   group: maps
-  cancel-in-progress: false
+  cancel-in-progress: true
 defaults:
   run:
     working-directory: films/aegean-maps
@@ -47,7 +47,10 @@ jobs:
           path: films/aegean-maps/assets
           key: maps-${{ hashFiles('films/aegean-maps/bake/**', 'films/aegean-maps/bake.sh', 'films/aegean-maps/package.json') }}
           fail-on-cache-miss: true
-      - run: npm i --no-audit --no-fund && (command -v age && command -v ffmpeg || (sudo apt-get -qq update && sudo apt-get -qq install -y age ffmpeg >/dev/null))
+      - run: npm i --no-audit --no-fund
+      - run: |   # one runner once hung here for good, so: short tries
+          for i in 1 2 3 4; do sudo timeout 100 sh -c "apt-get -qq update; apt-get -qq install -y age ffmpeg >/dev/null" && command -v age ffmpeg && exit 0; sudo pkill apt-get || true; sudo dpkg --configure -a || true; done; exit 1
+        timeout-minutes: 8
       - run: bash part.sh "${{ matrix.p.id }}" "${{ matrix.p.g }}" "${{ matrix.p.s }}" "${{ matrix.p.mp4 }}" ${{ matrix.p.args }}
       - uses: actions/upload-artifact@v4
         with:
