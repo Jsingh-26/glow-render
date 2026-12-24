@@ -1,6 +1,6 @@
 name: Render the maps (free public runners)
 # Starts when films/aegean-maps/run.json changes on the work branch. Map sheets are made from code once and kept in the
-# private build cache; every rendered part is encrypted on the runner before it is handed over, and is kept for 3 days.
+# private build cache; every rendered part is encrypted on the runner, then put on this branch in films/aegean-maps/parts/.
 on:
   push:
     branches: [claude/project-thread-idrha7]
@@ -55,3 +55,21 @@ jobs:
           path: films/aegean-maps/out/*.age
           retention-days: 3
           compression-level: 0
+  hand:
+    needs: [bake, part]
+    if: always() && needs.bake.result == 'success'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/download-artifact@v4
+        with:
+          path: films/aegean-maps/parts
+          merge-multiple: true
+      - run: |
+          rm -f parts/run-*; echo "${{ github.sha }}" > "parts/run-${{ github.run_id }}"; git add -A parts
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Maps: encrypted parts"
+          for i in 1 2 3; do git push -q origin "HEAD:${{ github.ref_name }}" && exit 0; sleep 5; git pull -q --rebase origin "${{ github.ref_name }}"; done; exit 1
