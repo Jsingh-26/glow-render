@@ -20,7 +20,7 @@ const ST={
  a:{T:9,keys:[[0,V(25.55,36.35),300,50,-4],[3.4,V(25.95,36.15),480,51,-1],[9,V(26.15,36.02),590,52,3]],
   init(w){base();U.uHaze.value=.00055;Object.assign(look,{dof:.9,band:.16,exp:1.05});uRing.value=1;const a=V(25.62,35.32);a.y=w.h(a.x,a.z)*EX_MAP+.6;this.m=[lamp(a,{size:85,gain:1.25,color:[1,.66,.34]})];scene.add(...this.m);},
   draw(t){this.m[0].u.uA.value=smooth(3.0,4.0,t)*(.9+.1*Math.sin(t*2.6));uMk.value=smooth(4.1,5.4,t)*(.9+.1*Math.sin(t*2.2+1));},
-  labels:[{text:'Crete',at:V(24.35,34.78),t0:2.6,t1:8.9,size:80},{text:'Turkey',at:V(27.75,37.35),t0:4.4,t1:8.9,size:80}]},
+  labels:[{text:'Crete',at:V(24.55,35.78),t0:1.9,t1:8.9,size:80},{text:'Turkey',at:V(27.75,37.35),t0:3.9,t1:8.9,size:80}]},
  b:{T:8,keys:[[0,V(27.2,36.75),620,51,-2],[4,V(28.6,37.6),930,52,1],[8,V(29.7,38.45),1330,54,4]],
   init(){base();U.uHaze.value=.00030;Object.assign(look,{dof:.9,band:.16,exp:1.05});},
   draw(t){uP.value=lerp(.10,1.06,Math.pow(clamp(t/7.4),.95));U.uEx.value=lerp(2.4,3.4,t/8);},

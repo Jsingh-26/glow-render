@@ -1,2 +1,2 @@
-# public half; the private half never leaves the machine that collects the parts
-age1e6qxzssd4kvuq8gqpaekvdcr3ujz4q8tavyglayajqjqxpanc5pqn0lk0a
+# public key only; the private half stays with the working session
+age169eeq2h8lnmeq68vg39hgftka88yw5mjpaqmcyw9wh5taylazueswldjhe

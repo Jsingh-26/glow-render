@@ -33,12 +33,12 @@ const ST={
  d:{T:5,keys:[[0,V(25.45,36.80),150,46,-6],[5,V(25.62,36.90),138,45,2]],
   init(){noon();sun(-55,24);U.uSide.value=0;U.uHaze.value=.0012;glint(-46,38);U.uGlitW.value=.016;U.uGlit.value=.55;Object.assign(look,{dof:1,band:.12,exp:1.05});},
   labels:[]},
- e:{T:11,far:true,keys:[[0,V(25.6,36.0),620,60,0],[1.6,V(27,35.2),1000,61,0],[6.4,V(50.5,21.8),6500,66,0],[11,V(50.8,21.3),6800,66,1]],
+ e:{T:11,far:true,keys:[[0,V(25.6,36.0),620,60,0],[.6,V(26,35.8),760,60,0],[4.9,V(50.5,21.8),6500,66,0],[11,V(50.8,21.3),6800,66,1]],
   init(){noon();sun(-55,24);U.uSide.value=0;U.uHaze.value=.00006;glint(-46,50);U.uGlitW.value=.02;U.uGlit.value=.30;U.uWaveK.value=.12;Object.assign(look,{vig:1.0,dof:.8,band:.14,exp:1.05});
    const T=V(25.40,36.40),arc=(a,h)=>{const o=[];for(let i=0;i<=300;i++){const u=i/300;const p=a.clone().lerp(T,u);p.y=8+h*4*u*(1-u);p.z-=Math.sin(u*Math.PI)*h*.25;o.push(p);}return o;};const I=V(77.5,17.5),A=V(36,9.5);
    this.g=[[I,520],[A,430]].map(([a,h])=>{a.y=20;const l=thread(arc(a,h),{width:30,gain:.75,depthTest:false,soft:1}),b=lamp(a,{size:150,gain:.85,depthTest:false});scene.add(l,b);return {l,b};});this.th=lamp(T.clone().setY(10),{size:90,gain:1.2,depthTest:false});scene.add(this.th);},
-  draw(t){U.uEx.value=2.4*Math.pow(2.6,smooth(1,6.6,t));U.uWaveK.value=lerp(.5,.10,smooth(0,6,t));U.uShallow.value=lerp(2.2,.03,smooth(1,6,t));U.uCoast.value=lerp(1,.6,smooth(1,6,t));U.uFoam.value=0;U.uClo.value.x=2600;const on=[4.5,7.6];this.g.forEach((g,i)=>{g.b.u.uA.value=smooth(on[i],on[i]+1,t);g.l.u.p1.value=ease((t-on[i]-.4)/2.3);g.l.u.uHead.value=1-smooth(on[i]+2.4,on[i]+3,t);});this.th.u.uA.value=smooth(5.8,7,t);U.uCloud.value=0;},
-  labels:[{text:'India',at:V(69.4,13.2),align:'right',dot:V(77.5,17.5),t0:6.3,t1:10.9,size:72},{text:'Africa',at:V(52.4,9.2),dot:V(36,9.5),t0:8.5,t1:10.9,size:72}]},
+  draw(t){U.uEx.value=2.4*Math.pow(2.6,smooth(.4,5,t));U.uWaveK.value=lerp(.5,.10,smooth(0,4.5,t));U.uShallow.value=lerp(2.2,.03,smooth(.4,4.5,t));U.uCoast.value=lerp(1,.6,smooth(.4,4.5,t));U.uFoam.value=0;U.uClo.value.x=2600;const on=[5.2,3.6];this.g.forEach((g,i)=>{g.b.u.uA.value=smooth(on[i],on[i]+1,t);g.l.u.p1.value=ease((t-on[i]-.4)/2.3);g.l.u.uHead.value=1-smooth(on[i]+2.4,on[i]+3,t);});this.th.u.uA.value=smooth(5.6,6.8,t);U.uCloud.value=0;},
+  labels:[{text:'India',at:V(69.4,13.2),align:'right',dot:V(77.5,17.5),t0:5.7,t1:10.9,size:72},{text:'Africa',at:V(50.6,11.0),dot:V(36,9.5),t0:4.3,t1:10.9,size:72}]},
  g:{T:5,keys:[[0,V(25.40,36.385,.3),33,40,-10],[5,V(25.405,36.37,.3),43,47,-4]],
   init(w){col(U.uSunCol,[1.25,.66,.36]);col(U.uSky,[.10,.15,.225]);col(U.uHor,[.27,.21,.18]);col(U.uZen,[.04,.07,.12]);col(U.uSea,[.014,.034,.054]);sun(-65,9);glint(-50,32);U.uGlitW.value=.014;U.uGlit.value=.5;U.uSide.value=0;U.uHaze.value=.002;U.uCloud.value=0;Object.assign(look,{dof:.8,band:.2,exp:2.5,bloom:.11});
    const o=V(25.4035,36.3513);const L=a=>curve(a.map(q=>V(...q)),260).map(q=>(q.y=w.h(q.x,q.z)*EX_MAP+.06,q));

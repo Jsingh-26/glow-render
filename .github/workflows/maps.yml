@@ -3,7 +3,7 @@ name: Render the maps (free public runners)
 # private build cache; every rendered part is encrypted on the runner, then put on this branch in films/aegean-maps/parts/.
 on:
   push:
-    branches: [claude/project-thread-idrha7]
+    branches: [claude/project-thread-70ofy0]
     paths: [films/aegean-maps/run.json]
 permissions:
   contents: read
